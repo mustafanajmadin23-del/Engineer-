@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>یاریدەدەری ئەندازیار | خەملاندنی بیناسازی</title>
+    <!-- Google Fonts + Tailwind + Lucide -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        * {
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+        body {
+            background: #0A0C10;
+            transition: background 0.2s ease;
+        }
+        /* smooth fade animation for sections */
+        .fade-in {
+            animation: fadeSlideUp 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* custom scrollbar modern */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1E1F2A;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3B3F5C;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5A5F7A;
+        }
+        /* smooth transitions */
+        .sidebar-item, button, .calc-btn {
+            transition: all 0.2s ease;
+        }
+        input, select {
+            transition: all 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #7C3AED;
+            box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.3);
+        }
+        /* calculator button styling */
+        .calc-btn {
+            background: #1E202A;
+            border: 1px solid #2D2F3A;
+            border-radius: 1rem;
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .calc-btn:hover {
+            background: #2D2F3E;
+            border-color: #4C4F6E;
+            transform: translateY(-1px);
+        }
+        .calc-btn:active {
+            transform: translateY(1px);
+        }
+        .calc-operator {
+            background: #2A1E4A;
+            border-color: #5B3AA8;
+            color: #C4B5FD;
+        }
+        .calc-equals {
+            background: #7C3AED;
+            border-color: #9F67FF;
+            color: white;
+        }
+        .result-card {
+            background: linear-gradient(135deg, #11141C 0%, #0F1119 100%);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-[#0A0C10] text-gray-200 antialiased">
+
+    <div class="flex min-h-screen">
+        <!-- LEFT SIDEBAR (Classic & Professional, Dark, now on LEFT side) -->
+      <aside class="w-80 bg-[#0F1117] border-r border-gray-800/70 shadow-2xl z-20 flex flex-col h-screen sticky top-0 overflow-y-auto" style="overflow-y: auto; -webkit-overflow-scrolling: touch;">
+            <div class="p-6 border-b border-gray-800/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
+                        <i data-lucide="hard-hat" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-white">یاریدەدەری ئەندازیار</h1>
+                        <p class="text-xs text-gray-400 mt-0.5"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 py-8 px-4 space-y-2">
+                <!-- Sidebar menu items with Lucide icons only -->
+                <div data-section="estimation" class="sidebar-item group flex items-center justify-between w-full p-3 rounded-xl cursor-pointer bg-indigo-600/20 border-r-2 border-indigo-500 transition-all duration-200">
+                    <span class="text-gray-200 font-medium text-md">خەملاندنی بیناسازی</span>
+                    <i data-lucide="ruler" class="w-5 h-5 text-gray-400 group-hover:text-indigo-400"></i>
+                </div>
+                <div data-section="calculator" class="sidebar-item group flex items-center justify-between w-full p-3 rounded-xl cursor-pointer hover:bg-indigo-600/20 transition-all duration-200">
+                    <span class="text-gray-300 font-medium text-md">حاسیبە</span>
+                    <i data-lucide="calculator" class="w-5 h-5 text-gray-400 group-hover:text-indigo-400"></i>
+                </div>
+
+<div data-section="concrete" class="sidebar-item group flex items-center justify-between w-full p-3 rounded-xl cursor-pointer hover:bg-indigo-600/20 transition-all duration-200">
+    <span class="text-gray-300 font-medium text-md">خەمڵاندنی شیش و کۆنکریت</span>
+    <i data-lucide="layers" class="w-5 h-5 text-gray-400 group-hover:text-indigo-400"></i>
+</div>
+<div data-section="unitConverter" class="sidebar-item group flex items-center justify-between w-full p-3 rounded-xl cursor-pointer hover:bg-indigo-600/20 transition-all duration-200">
+    <span class="text-gray-300 font-medium text-md">گۆڕەری یەکەکان</span>
+    <i data-lucide="refresh-cw" class="w-5 h-5 text-gray-400 group-hover:text-indigo-400"></i>
+</div>
+
+<div data-section="thermalLoss" class="sidebar-item group flex items-center justify-between w-full p-3 rounded-xl cursor-pointer hover:bg-indigo-600/20 transition-all duration-200">
+    <span class="text-gray-300 font-medium text-md">حسابی دزەی گەرمی</span>
+    <i data-lucide="thermometer" class="w-5 h-5 text-gray-400 group-hover:text-indigo-400"></i>
+</div>
+
+<div data-section="guide" class="sidebar-item group flex items-center justify-between w-full p-3 rounded-xl cursor-pointer hover:bg-indigo-600/20 transition-all duration-200">
+    <span class="text-gray-300 font-medium text-md">ڕێنمایی و فەرھەنگ</span>
+    <i data-lucide="help-circle" class="w-5 h-5 text-gray-400 group-hover:text-indigo-400"></i>
+</div>
+
+            </nav>
+
+            <div class="p-5 border-t border-gray-800/70 text-center text-xs text-gray-500">
+                <p>© 2026 هەموو مافەکان پارێزراوە</p>
+                <p class="mt-1">مچە کوردستانی</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA (right side - wide) -->
+       <main class="flex-1 overflow-x-hidden p-5 md:p-8 bg-[#0A0C10] h-screen overflow-y-auto" style="overflow-y: auto; -webkit-overflow-scrolling: touch;">
+            <div id="dynamicContent" class="w-full max-w-full fade-in">
+                <div class="flex items-center justify-center h-64">
+                    <div class="animate-pulse text-gray-500">بارکردنی ناوەڕۆک ...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ---------- GLOBAL ----------
+        let activeSection = "estimation";   // 'estimation' or 'calculator'
+        
+        // ---------- HELPER: ESCAPE HTML ----------
+        function escapeHtml(str) {
+            if (!str) return "";
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // ---------- MODULE 1: CONSTRUCTION ESTIMATION (خەملاندنی بیناسازی) ----------
+        function renderEstimation() {
+            const html = `
+                <div class="max-w-5xl mx-auto">
+                    <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-7 shadow-xl mb-8">
+                        <!-- ئەندازەکانی ژوور یان خانوو Section -->
+                        <div class="flex items-center gap-3 border-b border-gray-800 pb-4 mb-6">
+                            <i data-lucide="home" class="w-6 h-6 text-indigo-400"></i>
+                            <h2 class="text-xl font-bold text-white">ئەندازەکانی ژوور یان خانوو</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1.5">درێژی (م)</label>
+                                <input type="number" id="length" value="6" step="0.5" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white placeholder-gray-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1.5">پانی (م)</label>
+                                <input type="number" id="width" value="5" step="0.5" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1.5">بەرزی دیوار (م)</label>
+                                <input type="number" id="height" value="3" step="0.2" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1.5">ژمارەی دەرگا</label>
+                                <input type="number" id="doors" value="1" min="0" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1.5">ژمارەی پەنجەرە</label>
+                                <input type="number" id="windows" value="2" min="0" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-7 shadow-xl mb-8">
+                        <div class="flex items-center gap-3 border-b border-gray-800 pb-4 mb-6">
+                            <i data-lucide="package" class="w-6 h-6 text-indigo-400"></i>
+                            <h2 class="text-xl font-bold text-white">نرخ و جۆری ماددەکان</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1.5">جۆری بلۆک</label>
+                                <select id="blockType" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                                    <option value="12.5">20x20x40 سم (12.5 بلۆک/م²)</option>
+                                    <option value="10">15x20x40 سم (10 بلۆک/م²)</option>
+                                    <option value="14">25x20x40 سم (14 بلۆک/م²)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1.5">نرخی هەر بلۆک (د.ع)</label>
+                                <input type="number" id="blockPrice" value="650" step="50" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1.5">نرخی هەر پشیلەی ئاسمنت (50kg) - د.ع</label>
+                                <input type="number" id="cementPrice" value="12500" step="500" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-1.5">نرخی کرێکاری بۆ هەر م² دیوار (د.ع)</label>
+                                <input type="number" id="laborPrice" value="8000" step="500" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                            </div>
+                        </div>
+                        <div class="mt-8 flex justify-center">
+                            <button id="calculateBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-8 rounded-xl transition shadow-lg flex items-center gap-2 text-lg">
+                                <i data-lucide="calculator" class="w-5 h-5"></i> حیسابکردن و خەملاندن
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Result Card -->
+                    <div id="resultCard" class="result-card rounded-2xl border border-indigo-500/30 p-5 md:p-6 shadow-xl hidden">
+                        <div class="flex items-center gap-3 mb-5">
+                            <i data-lucide="clipboard-list" class="w-6 h-6 text-emerald-400"></i>
+                            <h3 class="text-xl font-bold text-white">ئەنجامی خەملاندن</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="resultDetails"></div>
+                    </div>
+                </div>
+            `;
+            const container = document.getElementById('dynamicContent');
+            container.innerHTML = html;
+            if (window.lucide) lucide.createIcons();
+
+            // attach calculation logic
+            const calcBtn = document.getElementById('calculateBtn');
+            if (calcBtn) {
+                calcBtn.addEventListener('click', performEstimation);
+            }
+        }
+
+        function performEstimation() {
+            // get values
+            const length = parseFloat(document.getElementById('length').value);
+            const width = parseFloat(document.getElementById('width').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const doors = parseInt(document.getElementById('doors').value) || 0;
+            const windows = parseInt(document.getElementById('windows').value) || 0;
+            const blockTypeSelect = document.getElementById('blockType');
+            const blocksPerSqm = parseFloat(blockTypeSelect.value);
+            const blockPrice = parseFloat(document.getElementById('blockPrice').value);
+            const cementPrice = parseFloat(document.getElementById('cementPrice').value);
+            const laborCostPerSqm = parseFloat(document.getElementById('laborPrice').value);
+
+            if (isNaN(length) || isNaN(width) || isNaN(height) || length <=0 || width <=0 || height <=0) {
+                alert("تکایە درێژی، پانی و بەرزی بە شێوەیەکی دروست داخڵ بکە");
+                return;
+            }
+
+            // 1. Total wall area (perimeter * height)
+            const perimeter = 2 * (length + width);
+            const grossWallArea = perimeter * height;  // m²
+
+            // 2. Openings deductions: standard door 2m² each, window 1.5m² each
+            const doorArea = doors * 2.0;
+            const windowArea = windows * 1.5;
+            let netWallArea = grossWallArea - (doorArea + windowArea);
+            if (netWallArea < 0) netWallArea = 0;
+
+            // 3. Blocks needed
+            const totalBlocks = Math.ceil(netWallArea * blocksPerSqm);
+            const totalBlockCost = totalBlocks * blockPrice;
+
+            // 4. Cement estimation: average 0.3 bag per m² of wall (standard for blockwork)
+            const cementBagsNeeded = Math.ceil(netWallArea * 0.3);
+            const totalCementCost = cementBagsNeeded * cementPrice;
+
+            // 5. Labor cost
+            const totalLaborCost = netWallArea * laborCostPerSqm;
+
+            // 6. Total estimation
+            const totalEstimate = totalBlockCost + totalCementCost + totalLaborCost;
+
+            // format numbers
+            const formattedTotal = totalEstimate.toLocaleString() + " IQD";
+            
+            // Render result card
+            const resultCard = document.getElementById('resultCard');
+            const resultDetails = document.getElementById('resultDetails');
+            resultDetails.innerHTML = `
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="maximize-2" class="w-4 h-4"></i> <span class="font-semibold">ڕووبەری دیوار (خاڵی)</span></div>
+                    <p class="text-2xl font-bold text-white">${netWallArea.toFixed(2)} م²</p>
+                    <p class="text-xs text-gray-400 mt-1">(کۆی گشتی ${grossWallArea.toFixed(2)} م² - دەرگا و پەنجەرە)</p>
+                </div>
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="cubes" class="w-4 h-4"></i> <span class="font-semibold">ژمارەی بلۆکەکان</span></div>
+                    <p class="text-2xl font-bold text-white">${totalBlocks.toLocaleString()} بلۆک</p>
+                    <p class="text-sm text-gray-300">نرخی بلۆک: ${totalBlockCost.toLocaleString()} IQD</p>
+                </div>
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="package" class="w-4 h-4"></i> <span class="font-semibold">پشیلەکانی ئاسمنت</span></div>
+                    <p class="text-2xl font-bold text-white">${cementBagsNeeded} پشیلە (50kg)</p>
+                    <p class="text-sm text-gray-300">نرخ: ${totalCementCost.toLocaleString()} IQD</p>
+                </div>
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="briefcase" class="w-4 h-4"></i> <span class="font-semibold">نرخی کرێکاری</span></div>
+                    <p class="text-2xl font-bold text-white">${totalLaborCost.toLocaleString()} IQD</p>
+                    <p class="text-sm text-gray-300">بەپێی ${laborCostPerSqm.toLocaleString()} IQD/م²</p>
+                </div>
+                <div class="md:col-span-2 bg-gradient-to-r from-indigo-900/40 to-purple-900/40 p-4 rounded-xl border border-indigo-500/40">
+                    <div class="flex items-center gap-2 text-indigo-200 mb-2"><i data-lucide="trending-up" class="w-5 h-5"></i> <span class="font-semibold text-lg">خەملاندنی گشتی</span></div>
+                    <p class="text-3xl font-extrabold text-white tracking-tight">${formattedTotal}</p>
+                    <p class="text-xs text-gray-300 mt-1">نرخی ماددە + کرێکاری</p>
+                </div>
+            `;
+            resultCard.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            // smooth scroll
+            resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+
+        // ---------- MODULE 2: CALCULATOR (حاسیبە) ----------
+        let currentInput = "0";
+        let previousInput = "";
+        let operator = null;
+        let shouldResetScreen = false;
+
+        function updateCalculatorDisplay() {
+            const displayElem = document.getElementById("calcDisplay");
+            if (displayElem) {
+                let displayValue = currentInput;
+                if (displayValue.length > 18) displayValue = displayValue.slice(0, 16) + "...";
+                displayElem.innerText = displayValue;
+            }
+        }
+
+        function handleNumber(num) {
+            if (shouldResetScreen) {
+                currentInput = num.toString();
+                shouldResetScreen = false;
+            } else {
+                if (currentInput === "0") currentInput = num.toString();
+                else currentInput += num.toString();
+            }
+            updateCalculatorDisplay();
+        }
+
+        function handleDecimal() {
+            if (shouldResetScreen) {
+                currentInput = "0.";
+                shouldResetScreen = false;
+                updateCalculatorDisplay();
+                return;
+            }
+            if (!currentInput.includes(".")) {
+                currentInput += ".";
+                updateCalculatorDisplay();
+            }
+        }
+
+        function handleOperator(op) {
+            if (operator !== null && !shouldResetScreen) {
+                calculateResult();
+            }
+            previousInput = currentInput;
+            operator = op;
+            shouldResetScreen = true;
+        }
+
+        function calculateResult() {
+            if (operator === null || shouldResetScreen) return;
+            let result;
+            const prev = parseFloat(previousInput);
+            const curr = parseFloat(currentInput);
+            if (isNaN(prev) || isNaN(curr)) return;
+            switch (operator) {
+                case "+": result = prev + curr; break;
+                case "-": result = prev - curr; break;
+                case "*": result = prev * curr; break;
+                case "/": result = curr !== 0 ? prev / curr : "Error"; break;
+                case "%": result = prev % curr; break;
+                default: return;
+            }
+            if (result === "Error") {
+                currentInput = "هەڵە";
+            } else {
+                currentInput = result.toString();
+            }
+            operator = null;
+            shouldResetScreen = true;
+            updateCalculatorDisplay();
+        }
+
+        function clearAll() {
+            currentInput = "0";
+            previousInput = "";
+            operator = null;
+            shouldResetScreen = false;
+            updateCalculatorDisplay();
+        }
+
+        function clearEntry() {
+            currentInput = "0";
+            updateCalculatorDisplay();
+        }
+
+        function toggleSign() {
+            let val = parseFloat(currentInput);
+            if (isNaN(val)) return;
+            val = -val;
+            currentInput = val.toString();
+            updateCalculatorDisplay();
+        }
+
+        function copyToClipboard() {
+            const valueToCopy = currentInput === "هەڵە" ? "0" : currentInput;
+            navigator.clipboard.writeText(valueToCopy);
+            const toast = document.createElement("div");
+            toast.innerText = "کۆپی کرا!";
+            toast.className = "fixed bottom-5 left-5 bg-indigo-600 text-white px-4 py-2 rounded-xl shadow-lg z-50 text-sm";
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 1500);
+        }
+
+        function renderCalculator() {
+            const calcHtml = `
+                <div class="max-w-2xl mx-auto">
+                    <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-7 shadow-xl">
+                        <div class="flex items-center gap-3 border-b border-gray-800 pb-4 mb-6">
+                            <i data-lucide="calculator" class="w-6 h-6 text-indigo-400"></i>
+                            <h2 class="text-xl font-bold text-white">حاسیبەی پیشەیی</h2>
+                        </div>
+                        <!-- Display -->
+                        <div class="bg-[#0A0C14] rounded-2xl p-5 mb-6 text-left border border-gray-700 shadow-inner">
+                            <div id="calcDisplay" class="text-4xl md:text-5xl font-mono font-semibold text-white tracking-wider overflow-x-auto whitespace-nowrap text-left dir-ltr">0</div>
+                        </div>
+                        <!-- Buttons grid -->
+                        <div class="grid grid-cols-4 gap-3">
+                            <div class="calc-btn text-rose-300" data-calc="clearAll">AC</div>
+                            <div class="calc-btn text-amber-300" data-calc="clearEntry">CE</div>
+                            <div class="calc-btn" data-calc="sign">+/−</div>
+                            <div class="calc-btn calc-operator" data-calc="operator" data-op="%">%</div>
+                            
+                            <div class="calc-btn" data-calc="number" data-num="7">7</div>
+                            <div class="calc-btn" data-calc="number" data-num="8">8</div>
+                            <div class="calc-btn" data-calc="number" data-num="9">9</div>
+                            <div class="calc-btn calc-operator" data-calc="operator" data-op="/">÷</div>
+                            
+                            <div class="calc-btn" data-calc="number" data-num="4">4</div>
+                            <div class="calc-btn" data-calc="number" data-num="5">5</div>
+                            <div class="calc-btn" data-calc="number" data-num="6">6</div>
+                            <div class="calc-btn calc-operator" data-calc="operator" data-op="*">×</div>
+                            
+                            <div class="calc-btn" data-calc="number" data-num="1">1</div>
+                            <div class="calc-btn" data-calc="number" data-num="2">2</div>
+                            <div class="calc-btn" data-calc="number" data-num="3">3</div>
+                            <div class="calc-btn calc-operator" data-calc="operator" data-op="-">-</div>
+                            
+                            <div class="calc-btn" data-calc="number" data-num="0">0</div>
+                            <div class="calc-btn" data-calc="decimal">.</div>
+                            <div class="calc-btn calc-equals" data-calc="equals">=</div>
+                            <div class="calc-btn calc-operator" data-calc="operator" data-op="+">+</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mt-5">
+                            <button id="copyResultBtn" class="bg-indigo-800/40 hover:bg-indigo-700 text-white font-medium py-3 rounded-xl transition flex items-center justify-center gap-2 border border-indigo-600/40">
+                                <i data-lucide="copy" class="w-4 h-4"></i> کۆپی
+                            </button>
+                            <button id="ceAltBtn" class="bg-gray-800 hover:bg-gray-700 text-white font-medium py-3 rounded-xl transition flex items-center justify-center gap-2">
+                                <i data-lucide="eraser" class="w-4 h-4"></i> CE (سڕینەوە)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const container = document.getElementById('dynamicContent');
+            container.innerHTML = calcHtml;
+            if (window.lucide) lucide.createIcons();
+
+            // reset calculator state
+            currentInput = "0";
+            previousInput = "";
+            operator = null;
+            shouldResetScreen = false;
+            updateCalculatorDisplay();
+
+            // attach calculator events
+            document.querySelectorAll("[data-calc]").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    const action = btn.getAttribute("data-calc");
+                    if (action === "number") {
+                        const num = btn.getAttribute("data-num");
+                        handleNumber(num);
+                    } else if (action === "decimal") {
+                        handleDecimal();
+                    } else if (action === "operator") {
+                        const op = btn.getAttribute("data-op");
+                        handleOperator(op);
+                    } else if (action === "equals") {
+                        calculateResult();
+                    } else if (action === "clearAll") {
+                        clearAll();
+                    } else if (action === "clearEntry") {
+                        clearEntry();
+                    } else if (action === "sign") {
+                        toggleSign();
+                    }
+                });
+            });
+            const copyBtn = document.getElementById("copyResultBtn");
+            if (copyBtn) copyBtn.addEventListener("click", copyToClipboard);
+            const ceBtnAlt = document.getElementById("ceAltBtn");
+            if (ceBtnAlt) ceBtnAlt.addEventListener("click", clearEntry);
+        }
+
+// --- Navigation & dynamic switching (UPDATED with thermal loss module) ---
+function switchToSection(sectionId) {
+    activeSection = sectionId;
+    const contentDiv = document.getElementById('dynamicContent');
+    contentDiv.classList.remove('fade-in');
+    void contentDiv.offsetWidth;
+    
+    if (sectionId === 'estimation') {
+    renderEstimation();
+} else if (sectionId === 'calculator') {
+    renderCalculator();
+} else if (sectionId === 'concrete') {
+    renderConcreteEstimation();
+} else if (sectionId === 'unitConverter') {
+    renderUnitConverter();
+} else if (sectionId === 'thermalLoss') {
+    renderThermalLoss();
+} else if (sectionId === 'guide') {
+    renderGuide();
+}
+    
+    contentDiv.classList.add('fade-in');
+    
+    // update sidebar active style
+    document.querySelectorAll('.sidebar-item').forEach(el => {
+        const sec = el.getAttribute('data-section');
+        if (sec === sectionId) {
+            el.classList.add('bg-indigo-600/20', 'border-r-2', 'border-indigo-500');
+        } else {
+            el.classList.remove('bg-indigo-600/20', 'border-r-2', 'border-indigo-500');
+        }
+    });
+    
+    if (window.lucide) lucide.createIcons();
+}
+
+        // initialize
+        function init() {
+            renderEstimation(); // default section
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const section = item.getAttribute('data-section');
+                    if (section) switchToSection(section);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+        });
+
+// ---------- MODULE 3: Concrete & Steel Estimation (خەمڵاندنی شیش و کۆنکریت) ----------
+function renderConcreteEstimation() {
+    const html = `
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-7 shadow-xl mb-8">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-4 mb-6">
+                    <i data-lucide="layers" class="w-6 h-6 text-indigo-400"></i>
+                    <h2 class="text-xl font-bold text-white">خەمڵاندنی شیش و کۆنکریت</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">درێژی (م)</label>
+                        <input type="number" id="concreteLength" value="5" step="0.5" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">پانی (م)</label>
+                        <input type="number" id="concreteWidth" value="4" step="0.5" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">قەڵەوی (م)</label>
+                        <input type="number" id="concreteThick" value="0.25" step="0.05" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">پلەی کۆنکریت (MPa)</label>
+                        <select id="concreteGrade" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                            <option value="250">C25 (250 kg/m³ ئاسمنت)</option>
+                            <option value="300" selected>C30 (300 kg/m³ ئاسمنت)</option>
+                            <option value="350">C35 (350 kg/m³ ئاسمنت)</option>
+                            <option value="400">C40 (400 kg/m³ ئاسمنت)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-7 shadow-xl mb-8">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-4 mb-6">
+                    <i data-lucide="activity" class="w-6 h-6 text-indigo-400"></i>
+                    <h2 class="text-xl font-bold text-white">پارامەترەکانی شیش</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">ڕێژەی شیش (kg/m³ کۆنکریت)</label>
+                        <input type="number" id="steelRatio" value="120" step="10" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">نرخی هەر تەن شیش (د.ع)</label>
+                        <input type="number" id="steelPriceTon" value="850000" step="50000" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">نرخی هەر م³ کۆنکریت (د.ع)</label>
+                        <input type="number" id="concretePrice" value="120000" step="10000" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1.5">نرخی کرێکاری (د.ع)</label>
+                        <input type="number" id="steelLaborPrice" value="5000" step="500" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                </div>
+                <div class="mt-8 flex justify-center">
+                    <button id="calcConcreteBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-8 rounded-xl transition shadow-lg flex items-center gap-2 text-lg">
+                        <i data-lucide="calculator" class="w-5 h-5"></i> حیسابکردن
+                    </button>
+                </div>
+            </div>
+
+            <div id="concreteResultCard" class="rounded-2xl border border-indigo-500/30 p-5 md:p-6 shadow-xl hidden" style="background: linear-gradient(135deg, #11141C 0%, #0F1119 100%);">
+                <div class="flex items-center gap-3 mb-5">
+                    <i data-lucide="clipboard-list" class="w-6 h-6 text-emerald-400"></i>
+                    <h3 class="text-xl font-bold text-white">ئەنجامی خەمڵاندن</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="concreteResultDetails"></div>
+            </div>
+        </div>
+    `;
+    const container = document.getElementById('dynamicContent');
+    container.innerHTML = html;
+    if (window.lucide) lucide.createIcons();
+
+    const calcBtn = document.getElementById('calcConcreteBtn');
+    if (calcBtn) {
+        calcBtn.addEventListener('click', () => {
+            const length = parseFloat(document.getElementById('concreteLength').value);
+            const width = parseFloat(document.getElementById('concreteWidth').value);
+            const thick = parseFloat(document.getElementById('concreteThick').value);
+            const concreteGrade = parseFloat(document.getElementById('concreteGrade').value);
+            const steelRatio = parseFloat(document.getElementById('steelRatio').value);
+            const steelPriceTon = parseFloat(document.getElementById('steelPriceTon').value);
+            const concretePrice = parseFloat(document.getElementById('concretePrice').value);
+            const laborCost = parseFloat(document.getElementById('steelLaborPrice').value);
+
+            if (isNaN(length) || isNaN(width) || isNaN(thick) || length <= 0 || width <= 0 || thick <= 0) {
+                alert("تکایە درێژی، پانی و قەڵەوی بە شێوەیەکی دروست داخڵ بکە");
+                return;
+            }
+
+            const volume = length * width * thick; // m³
+            const cementKgPerM3 = concreteGrade;
+            const totalCementKg = volume * cementKgPerM3;
+            const cementBags = Math.ceil(totalCementKg / 50);
+            
+            const steelKg = volume * steelRatio;
+            const steelTon = steelKg / 1000;
+            const steelCost = steelTon * steelPriceTon;
+            
+            const concreteCost = volume * concretePrice;
+            const totalLabor = volume * laborCost;
+            const totalEstimate = concreteCost + steelCost + totalLabor;
+
+            const resultCard = document.getElementById('concreteResultCard');
+            const resultDetails = document.getElementById('concreteResultDetails');
+            resultDetails.innerHTML = `
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="box" class="w-4 h-4"></i> <span class="font-semibold">قەبارەی کۆنکریت</span></div>
+                    <p class="text-2xl font-bold text-white">${volume.toFixed(2)} م³</p>
+                </div>
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="package" class="w-4 h-4"></i> <span class="font-semibold">پشیلەکانی ئاسمنت</span></div>
+                    <p class="text-2xl font-bold text-white">${cementBags} پشیلە (50kg)</p>
+                    <p class="text-sm text-gray-300">نرخی کۆی ئاسمنت: ${(cementBags * 12500).toLocaleString()} IQD</p>
+                </div>
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="bar-chart-2" class="w-4 h-4"></i> <span class="font-semibold">شیش</span></div>
+                    <p class="text-2xl font-bold text-white">${steelKg.toFixed(0)} kg (${steelTon.toFixed(2)} تەن)</p>
+                    <p class="text-sm text-gray-300">نرخی شیش: ${steelCost.toLocaleString()} IQD</p>
+                </div>
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="truck" class="w-4 h-4"></i> <span class="font-semibold">نرخی کۆنکریت + کرێکاری</span></div>
+                    <p class="text-xl font-bold text-white">کۆنکریت: ${concreteCost.toLocaleString()} IQD</p>
+                    <p class="text-sm text-gray-300">کرێکاری: ${totalLabor.toLocaleString()} IQD</p>
+                </div>
+                <div class="md:col-span-2 bg-gradient-to-r from-indigo-900/40 to-purple-900/40 p-4 rounded-xl border border-indigo-500/40">
+                    <div class="flex items-center gap-2 text-indigo-200 mb-2"><i data-lucide="trending-up" class="w-5 h-5"></i> <span class="font-semibold text-lg">خەمڵاندنی گشتی (کۆنکریت + شیش + کرێکاری)</span></div>
+                    <p class="text-3xl font-extrabold text-white tracking-tight">${totalEstimate.toLocaleString()} IQD</p>
+                </div>
+            `;
+            resultCard.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+}
+
+// ---------- MODULE 4: Engineering Unit Converter (گۆڕەری یەکەکانی ئەندازیاری) ----------
+function renderUnitConverter() {
+    const html = `
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-7 shadow-xl">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-4 mb-6">
+                    <i data-lucide="refresh-cw" class="w-6 h-6 text-indigo-400"></i>
+                    <h2 class="text-xl font-bold text-white">گۆڕەری یەکەکانی ئەندازیاری</h2>
+                </div>
+                
+                <!-- Length Converter -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-2 mb-4"><i data-lucide="ruler" class="w-5 h-5 text-indigo-300"></i><h3 class="font-bold text-white">درێژی</h3></div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="number" id="meters" placeholder="مەتر" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                        <input type="number" id="feet" placeholder="پێ" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                </div>
+
+                <!-- Area Converter -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-2 mb-4"><i data-lucide="square" class="w-5 h-5 text-indigo-300"></i><h3 class="font-bold text-white">ڕووبەر</h3></div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="number" id="sqMeters" placeholder="مەتر دووجا" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                        <input type="number" id="donum" placeholder="دۆنم (2500 م²)" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                </div>
+
+                <!-- Pressure / Strength Converter -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-2 mb-4"><i data-lucide="gauge" class="w-5 h-5 text-indigo-300"></i><h3 class="font-bold text-white">پەستانی کۆنکریت (MPa & kg/cm²)</h3></div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="number" id="mpa" placeholder="MPa" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                        <input type="number" id="kgPerCm2" placeholder="kg/cm²" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                </div>
+
+                <div class="text-xs text-gray-400 text-center mt-6 pt-4 border-t border-gray-800">گۆڕانکاری خۆکارانە - هەر یەکێک بنووسیت ئەوی تر دەگۆڕێت</div>
+            </div>
+        </div>
+    `;
+    const container = document.getElementById('dynamicContent');
+    container.innerHTML = html;
+    if (window.lucide) lucide.createIcons();
+
+    // Length conversion: 1 meter = 3.28084 feet
+    const metersInput = document.getElementById('meters');
+    const feetInput = document.getElementById('feet');
+    const sqMetersInput = document.getElementById('sqMeters');
+    const donumInput = document.getElementById('donum');
+    const mpaInput = document.getElementById('mpa');
+    const kgCm2Input = document.getElementById('kgPerCm2');
+
+    if (metersInput && feetInput) {
+        metersInput.addEventListener('input', () => {
+            const m = parseFloat(metersInput.value);
+            if (!isNaN(m)) feetInput.value = (m * 3.28084).toFixed(4);
+            else feetInput.value = '';
+        });
+        feetInput.addEventListener('input', () => {
+            const f = parseFloat(feetInput.value);
+            if (!isNaN(f)) metersInput.value = (f / 3.28084).toFixed(4);
+            else metersInput.value = '';
+        });
+    }
+
+    if (sqMetersInput && donumInput) {
+        sqMetersInput.addEventListener('input', () => {
+            const sqm = parseFloat(sqMetersInput.value);
+            if (!isNaN(sqm)) donumInput.value = (sqm / 2500).toFixed(6);
+            else donumInput.value = '';
+        });
+        donumInput.addEventListener('input', () => {
+            const d = parseFloat(donumInput.value);
+            if (!isNaN(d)) sqMetersInput.value = (d * 2500).toFixed(2);
+            else sqMetersInput.value = '';
+        });
+    }
+
+    if (mpaInput && kgCm2Input) {
+        mpaInput.addEventListener('input', () => {
+            const mpaVal = parseFloat(mpaInput.value);
+            if (!isNaN(mpaVal)) kgCm2Input.value = (mpaVal * 10.1972).toFixed(2);
+            else kgCm2Input.value = '';
+        });
+        kgCm2Input.addEventListener('input', () => {
+            const kgVal = parseFloat(kgCm2Input.value);
+            if (!isNaN(kgVal)) mpaInput.value = (kgVal / 10.1972).toFixed(2);
+            else mpaInput.value = '';
+        });
+    }
+}
+
+
+// ---------- MODULE 5: Thermal Loss Calculation (دزەی گەرمی) ----------
+function renderThermalLoss() {
+    // Retrieve last saved values from localStorage
+    const savedWallArea = localStorage.getItem('thermal_wallArea') || '100';
+    const savedWallType = localStorage.getItem('thermal_wallType') || 'cavity_insulated';
+    const savedIndoorTemp = localStorage.getItem('thermal_indoorTemp') || '22';
+    const savedOutdoorTemp = localStorage.getItem('thermal_outdoorTemp') || '2';
+    
+    const html = `
+        <div class="w-full max-w-4xl mx-auto px-2 overflow-x-hidden">
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-7 shadow-xl mb-8">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-4 mb-6">
+                    <i data-lucide="thermometer" class="w-6 h-6 text-indigo-400"></i>
+                    <h2 class="text-xl font-bold text-white">حسابی دزەی گەرمی دیوار</h2>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-300 mb-2">ڕووبەری دیوار (مەتر دووجا)</label>
+                    <input type="number" id="wallArea" value="${savedWallArea}" step="10" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    <p class="text-xs text-gray-400 mt-1">دەتوانیت لە خەملاندنی بیناسازییەوە وەریبگریت یان دەستکاری بکەیت</p>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-300 mb-2">جۆری دیوار (U-value)</label>
+                    <select id="wallType" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                        <option value="hollow_block" ${savedWallType === 'hollow_block' ? 'selected' : ''}>بلۆکی بەتاڵ (بێ پڕکردنەوە) - U=2.5 W/m²·K</option>
+                        <option value="hollow_block_mortar" ${savedWallType === 'hollow_block_mortar' ? 'selected' : ''}>بلۆکی بەتاڵ + ملاتی ئاسایی - U=1.8 W/m²·K</option>
+                        <option value="solid_block" ${savedWallType === 'solid_block' ? 'selected' : ''}>بلۆکی پڕ بە کۆنکریت - U=1.2 W/m²·K</option>
+                        <option value="brick_hollow" ${savedWallType === 'brick_hollow' ? 'selected' : ''}>خشت (پخته) بەتاڵ - U=1.4 W/m²·K</option>
+                        <option value="brick_solid" ${savedWallType === 'brick_solid' ? 'selected' : ''}>خشت پڕ - U=0.9 W/m²·K</option>
+                        <option value="cavity_insulated" ${savedWallType === 'cavity_insulated' ? 'selected' : ''}>دیواری دووچین + ئیزۆلێشن - U=0.5 W/m²·K</option>
+                        <option value="precast" ${savedWallType === 'precast' ? 'selected' : ''}>کۆنکریتی پێشدراو - U=1.6 W/m²·K</option>
+                    </select>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">پلەی گەرمی ناوەوە (°C)</label>
+                        <input type="number" id="indoorTemp" value="${savedIndoorTemp}" step="1" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-2">پلەی گەرمی دەرەوە (°C)</label>
+                        <input type="number" id="outdoorTemp" value="${savedOutdoorTemp}" step="1" class="w-full bg-[#1E202A] border border-gray-700 rounded-xl px-4 py-2.5 text-white">
+                    </div>
+                </div>
+                
+                <div class="mt-6 flex justify-center">
+                    <button id="calcThermalBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 px-8 rounded-xl transition shadow-lg flex items-center gap-2 text-base">
+                        <i data-lucide="flame" class="w-5 h-5"></i> حیسابکردنی دزەی گەرمی
+                    </button>
+                </div>
+            </div>
+            
+            <div id="thermalResultCard" class="result-card rounded-2xl border border-indigo-500/30 p-5 md:p-6 shadow-xl hidden">
+                <div class="flex items-center gap-3 mb-5">
+                    <i data-lucide="bar-chart-3" class="w-6 h-6 text-emerald-400"></i>
+                    <h3 class="text-xl font-bold text-white">ئەنجامی حیسابی دزەی گەرمی</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="thermalResultDetails"></div>
+            </div>
+        </div>
+    `;
+    
+    const container = document.getElementById('dynamicContent');
+    container.innerHTML = html;
+    if (window.lucide) lucide.createIcons();
+    
+    // U-value mapping based on wall type
+    const uValueMap = {
+        'hollow_block': 2.5,
+        'hollow_block_mortar': 1.8,
+        'solid_block': 1.2,
+        'brick_hollow': 1.4,
+        'brick_solid': 0.9,
+        'cavity_insulated': 0.5,
+        'precast': 1.6
+    };
+    
+    const wallTypeSelect = document.getElementById('wallType');
+    const wallAreaInput = document.getElementById('wallArea');
+    const indoorTempInput = document.getElementById('indoorTemp');
+    const outdoorTempInput = document.getElementById('outdoorTemp');
+    
+    // Save values to localStorage when changed
+    const saveThermalValues = () => {
+        localStorage.setItem('thermal_wallArea', wallAreaInput.value);
+        localStorage.setItem('thermal_wallType', wallTypeSelect.value);
+        localStorage.setItem('thermal_indoorTemp', indoorTempInput.value);
+        localStorage.setItem('thermal_outdoorTemp', outdoorTempInput.value);
+    };
+    
+    wallAreaInput.addEventListener('change', saveThermalValues);
+    wallTypeSelect.addEventListener('change', saveThermalValues);
+    indoorTempInput.addEventListener('change', saveThermalValues);
+    outdoorTempInput.addEventListener('change', saveThermalValues);
+    
+    const calcBtn = document.getElementById('calcThermalBtn');
+    if (calcBtn) {
+        calcBtn.addEventListener('click', () => {
+            const wallArea = parseFloat(wallAreaInput.value);
+            const wallType = wallTypeSelect.value;
+            const indoorTemp = parseFloat(indoorTempInput.value);
+            const outdoorTemp = parseFloat(outdoorTempInput.value);
+            
+            if (isNaN(wallArea) || wallArea <= 0) {
+                alert("تکایە ڕووبەری دیوار بە شێوەیەکی دروست داخڵ بکە");
+                return;
+            }
+            
+            if (isNaN(indoorTemp) || isNaN(outdoorTemp)) {
+                alert("تکایە پلەی گەرمی ناوەوە و دەرەوە بە شێوەیەکی دروست داخڵ بکە");
+                return;
+            }
+            
+            const uValue = uValueMap[wallType];
+            const deltaT = indoorTemp - outdoorTemp;
+            const heatLossWatts = uValue * wallArea * deltaT;
+            const heatLossKw = heatLossWatts / 1000;
+            
+            // Get wall type name for display
+            const wallTypeName = wallTypeSelect.options[wallTypeSelect.selectedIndex]?.text || 'نەدیاریکراو';
+            
+            // HVAC recommendation
+            let recommendation = '';
+            let recommendationColor = 'text-emerald-300';
+            if (heatLossKw < 2) {
+                recommendation = 'سیستەمی گەرمکەری بچووک (تا 2 کیلۆوات) بەسە';
+                recommendationColor = 'text-emerald-300';
+            } else if (heatLossKw < 5) {
+                recommendation = 'سیستەمی گەرمکەری ناوەندی (3-5 کیلۆوات) پێشنیار دەکرێت';
+                recommendationColor = 'text-yellow-300';
+            } else if (heatLossKw < 10) {
+                recommendation = 'سیستەمی گەرمکەری قورس یان دوو یەکە (6-10 کیلۆوات) پێویستە';
+                recommendationColor = 'text-orange-300';
+            } else {
+                recommendation = 'ئاگاداری! دزەی گەرمی زۆر بەرزە - پێویستی بە ئیزۆلێشنی بەهێز و سیستەمی گەرمکەری پیشەیی هەیە';
+                recommendationColor = 'text-rose-300';
+            }
+            
+            const resultCard = document.getElementById('thermalResultCard');
+            const resultDetails = document.getElementById('thermalResultDetails');
+            
+            resultDetails.innerHTML = `
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="maximize-2" class="w-4 h-4"></i> <span class="font-semibold">ڕووبەری دیوار</span></div>
+                    <p class="text-2xl font-bold text-white">${wallArea.toLocaleString()} م²</p>
+                </div>
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="layers" class="w-4 h-4"></i> <span class="font-semibold">جۆری دیوار</span></div>
+                    <p class="text-lg font-bold text-white">${wallTypeName}</p>
+                    <p class="text-sm text-gray-300">U-value = ${uValue} W/m²·K</p>
+                </div>
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="thermometer" class="w-4 h-4"></i> <span class="font-semibold">جیاوازی پلەی گەرمی (ΔT)</span></div>
+                    <p class="text-2xl font-bold text-white">${deltaT.toFixed(1)} °C</p>
+                    <p class="text-sm text-gray-300">ناوەوە: ${indoorTemp}°C / دەرەوە: ${outdoorTemp}°C</p>
+                </div>
+                <div class="bg-[#1A1D29] p-4 rounded-xl border border-gray-700">
+                    <div class="flex items-center gap-2 text-indigo-300 mb-2"><i data-lucide="flame" class="w-4 h-4"></i> <span class="font-semibold">دزەی گەرمی (Q)</span></div>
+                    <p class="text-2xl font-bold text-white">${heatLossWatts.toFixed(0)} وات</p>
+                    <p class="text-lg text-amber-300">≈ ${heatLossKw.toFixed(2)} کیلۆوات</p>
+                </div>
+                <div class="md:col-span-2 bg-gradient-to-r from-indigo-900/40 to-purple-900/40 p-4 rounded-xl border border-indigo-500/40">
+                    <div class="flex items-center gap-2 text-indigo-200 mb-2"><i data-lucide="thumbs-up" class="w-5 h-5"></i> <span class="font-semibold text-lg">پێشنیاری HVAC</span></div>
+                    <p class="text-xl font-bold ${recommendationColor}">${recommendation}</p>
+                    <p class="text-xs text-gray-300 mt-2">حیسابات بەپێی ڕێسای Q = U × A × ΔT</p>
+                </div>
+            `;
+            
+            resultCard.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Save values after calculation too
+            saveThermalValues();
+        });
+    }
+} 
+
+// ---------- MODULE 6: GUIDE & HELP (ڕێنمایی و فەرھەنگ) ----------
+function renderGuide() {
+    const html = `
+        <div class="w-full max-w-5xl mx-auto px-2 overflow-x-hidden">
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-7 shadow-xl mb-6">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-4 mb-6">
+                    <i data-lucide="help-circle" class="w-7 h-7 text-indigo-400"></i>
+                    <h2 class="text-2xl font-bold text-white">ڕێنمایی و فەرھەنگی بەکارھێنان</h2>
+                </div>
+                <p class="text-gray-300 text-sm leading-relaxed mb-6">لەم بەشەدا، ڕێنمایی هەر یەک لە مۆدیولەکانی نەرمەواڵەکە بۆ تۆ ڕوون دەکرێتەوە. تکایە بەپێی پێویست سەردانی هەر بەشێک بکە.</p>
+            </div>
+
+            <!-- Guide Card 1: خەملاندنی بیناسازی -->
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-6 shadow-xl mb-6">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-3 mb-4">
+                    <i data-lucide="ruler" class="w-6 h-6 text-indigo-400"></i>
+                    <h3 class="text-xl font-bold text-white">١. خەملاندنی بیناسازی</h3>
+                </div>
+                <div class="space-y-3 text-gray-300 text-sm">
+                    <p><span class="text-indigo-400 font-semibold">مەبەست:</span> خەملاندنی ماددەکانی دیوار (بلۆک، ئاسمنت، کرێکاری) پێش دەستپێکردنی پرۆژە.</p>
+                    <p><span class="text-indigo-400 font-semibold">چۆن بەکاری بهێنیت:</span></p>
+                    <ul class="list-disc list-inside pr-4 space-y-1">
+                        <li>درێژی، پانی و بەرزی دیوار بە مەتر داخڵ بکە</li>
+                        <li>ژمارەی دەرگا و پەنجەرە داخڵ بکە (هەر دەرگایەک ٢ م²، هەر پەنجەرەیەک ١.٥ م² لە ڕووبەر کەم دەبێتەوە)</li>
+                        <li>جۆری بلۆک، نرخی هەر بلۆک و نرخی هەر پشیلەی ئاسمنت دیاری بکە</li>
+                        <li>نرخی کرێکاری بۆ هەر مەتر دووجا دیوار داخڵ بکە</li>
+                        <li>دوگمەی "حیسابکردن و خەملاندن" کلیک بکە</li>
+                    </ul>
+                    <p><span class="text-indigo-400 font-semibold">نموونە:</span> ژوورێک بە درێژی ٦م، پانی ٥م، بەرزی دیوار ٣م، ١ دەرگا و ٢ پەنجەرە ≈ ٦٠ م² دیوار، نزیکەی ٧٥٠ بلۆک، ٢٠ پشیلە ئاسمنت، نرخی گشتی نزیکەی ٢.٥ ملیۆن IQD.</p>
+                </div>
+            </div>
+
+            <!-- Guide Card 2: حاسیبە -->
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-6 shadow-xl mb-6">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-3 mb-4">
+                    <i data-lucide="calculator" class="w-6 h-6 text-indigo-400"></i>
+                    <h3 class="text-xl font-bold text-white">٢. حاسیبە</h3>
+                </div>
+                <div class="space-y-3 text-gray-300 text-sm">
+                    <p><span class="text-indigo-400 font-semibold">مەبەست:</span> حیسابکردنی ئاسایی (کۆکردنەوە، لێدەرکردن، لێکدان، دابەشکردن، ڕێژە).</p>
+                    <p><span class="text-indigo-400 font-semibold">چۆن بەکاری بهێنیت:</span></p>
+                    <ul class="list-disc list-inside pr-4 space-y-1">
+                        <li>ژمارەکان بە دوگمەکان داخڵ بکە</li>
+                        <li><span class="text-amber-300">AC</span> بۆ پاکردنەوەی هەموو</li>
+                        <li><span class="text-amber-300">CE</span> بۆ سڕینەوەی دوایین ژمارە یان دەستپێکردنەوە</li>
+                        <li><span class="text-amber-300">+/−</span> بۆ گۆڕینی نیشانەی ژمارە (ئەرێنی/نەرێنی)</li>
+                        <li><span class="text-amber-300">%</span> بۆ دۆزینەوەی ڕێژەی سەدی</li>
+                        <li>دوگمەی <span class="text-indigo-300">کۆپی</span> بۆ هەڵگرتنی ئەنجام لە بیرگەدا</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Guide Card 3: خەمڵاندنی شیش و کۆنکریت -->
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-6 shadow-xl mb-6">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-3 mb-4">
+                    <i data-lucide="layers" class="w-6 h-6 text-indigo-400"></i>
+                    <h3 class="text-xl font-bold text-white">٣. خەمڵاندنی شیش و کۆنکریت</h3>
+                </div>
+                <div class="space-y-3 text-gray-300 text-sm">
+                    <p><span class="text-indigo-400 font-semibold">مەبەست:</span> خەملاندنی کۆنکریت (قەبارە، ئاسمنت، شیش) بۆ بەرزەکان، بناغەکان، یان هەر پێکهاتەیەکی کۆنکریتی.</p>
+                    <p><span class="text-indigo-400 font-semibold">چۆن بەکاری بهێنیت:</span></p>
+                    <ul class="list-disc list-inside pr-4 space-y-1">
+                        <li>درێژی، پانی و قەڵەوی (ئەستووری) بە مەتر داخڵ بکە</li>
+                        <li>پلەی کۆنکریت (MPa) هەڵبژێرە - C30 بۆ زۆربەی بیناکانی نیشتەجێبوون پێشنیار دەکرێت</li>
+                        <li>ڕێژەی شیش (kg/m³) - بە شێوەی پێشگر ١٢٠ kg/m³ دانراوە</li>
+                        <li>نرخی ماددەکان و کرێکاری دیاری بکە</li>
+                        <li>دوگمەی "حیسابکردن" کلیک بکە</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Guide Card 4: گۆڕەری یەکەکان -->
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-6 shadow-xl mb-6">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-3 mb-4">
+                    <i data-lucide="refresh-cw" class="w-6 h-6 text-indigo-400"></i>
+                    <h3 class="text-xl font-bold text-white">٤. گۆڕەری یەکەکانی ئەندازیاری</h3>
+                </div>
+                <div class="space-y-3 text-gray-300 text-sm">
+                    <p><span class="text-indigo-400 font-semibold">مەبەست:</span> گۆڕینی یەکەکانی درێژی، ڕووبەر و پەستانی کۆنکریت.</p>
+                    <p><span class="text-indigo-400 font-semibold">چۆن بەکاری بهێنیت:</span></p>
+                    <ul class="list-disc list-inside pr-4 space-y-1">
+                        <li><span class="text-indigo-300">درێژی:</span> مەتر بنووسە => پێ دەردەکەوێت، یان پێ بنووسە => مەتر دەردەکەوێت</li>
+                        <li><span class="text-indigo-300">ڕووبەر:</span> مەتر دووجا بنووسە => دۆنم دەردەکەوێت (هەر دۆنمێک = ٢٥٠٠ م²)</li>
+                        <li><span class="text-indigo-300">پەستان:</span> MPa بنووسە => kg/cm² دەردەکەوێت و بە پێچەوانەش</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Guide Card 5: دزەی گەرمی -->
+            <div class="bg-[#11141C] rounded-2xl border border-gray-800/60 p-5 md:p-6 shadow-xl mb-6">
+                <div class="flex items-center gap-3 border-b border-gray-800 pb-3 mb-4">
+                    <i data-lucide="thermometer" class="w-6 h-6 text-indigo-400"></i>
+                    <h3 class="text-xl font-bold text-white">٥. حسابی دزەی گەرمی دیوار</h3>
+                </div>
+                <div class="space-y-3 text-gray-300 text-sm">
+                    <p><span class="text-indigo-400 font-semibold">مەبەست:</span> حیسابکردنی ڕێژەی وزەی گەرمی کە لە ڕێگەی دیوارەوە بەفیڕۆ دەچێت، بۆ دیزاینی سیستەمی گەرمکەر یان کولەر (HVAC).</p>
+                    <p><span class="text-indigo-400 font-semibold">چۆن بەکاری بهێنیت:</span></p>
+                    <ul class="list-disc list-inside pr-4 space-y-1">
+                        <li>ڕووبەری دیوار بە مەتر دووجا داخڵ بکە (دەتوانیت لە خەملاندنی بیناسازییەوە وەریبگریت)</li>
+                        <li>جۆری دیوار هەڵبژێرە (بلۆکی بەتاڵ، بلۆکی پڕ، خشت، دیواری دووچین، ...)</li>
+                        <li>پلەی گەرمی ناوەوە و دەرەوە بە پلەی سیلیزی داخڵ بکە</li>
+                        <li>دوگمەی "حیسابکردنی دزەی گەرمی" کلیک بکە</li>
+                    </ul>
+                    <p><span class="text-indigo-400 font-semibold">نموونە:</span> دیواری بلۆکی بەتاڵ بە ڕووبەری ١٠٠ م²، جیاوازی پلەی گەرمی ٢٠°C ≈ ٥٠٠٠ وات دزەی گەرمی، پێویستی بە سیستەمی گەرمکەری ٥ کیلۆواتی هەیە.</p>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-indigo-900/40 to-purple-900/40 rounded-2xl border border-indigo-500/40 p-5 md:p-6 shadow-xl">
+                <div class="flex items-center gap-3 mb-3">
+                    <i data-lucide="lightbulb" class="w-6 h-6 text-yellow-400"></i>
+                    <h3 class="text-lg font-bold text-white">تێبینی گرنگ</h3>
+                </div>
+                <p class="text-gray-300 text-sm">ئەم نەرمەواڵەیە بۆ پێشخەمڵاند  دروست کراوە. بۆ پرۆژە فەرمییەکان، پێویستە ڕێنمایی ئەندازیاری پسپۆڕ بەکاربهێنرێت و حیساباتەکان بە پێی کۆدی بیناسازی ناوخۆیی ڕێکبخرێن.<br>
+<br>
+
+ بۆ ڕێنمایی زیاتر یان ڕاپۆرتکردنی کێشە:<br>
+ئەندازیاری شارستانی نجم الدین سعید<br>
+ژمارە مۆبایل: ٠٧٥٠١٢٦٦٢٩٧ </p>
+            </div>
+        </div>
+    `;
+    const container = document.getElementById('dynamicContent');
+    container.innerHTML = html;
+    if (window.lucide) lucide.createIcons();
+}
+
+    </script>
+</body>
+</html>
